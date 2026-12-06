@@ -3,11 +3,11 @@ class Solution:
         if len(t) != len(s):
             return False
 
-        for i, c in enumerate(s):
-            if c not in t:
-                return False
+        s = sorted(s)
+        t = sorted(t)
 
-            s = s.replace(c, "", 1)
-            t = t.replace(c, "", 1)
+        for i in range(len(t)):
+            if s[i] != t[i]:
+                return False
 
         return True
