@@ -3,19 +3,11 @@ class Solution:
         if len(t) != len(s):
             return False
 
-        # Add one letter from s to list, check if letter exists in t
-        # Quit early if none found,
-
-
-        letters = list(s)
-        match = list(t)
-
-        for i in range(len(letters)):
-            letter = letters.pop()
-            if letter in match:
-                match.remove(letter)
-            else:
+        for i, c in enumerate(s):
+            if c not in t:
                 return False
 
+            s = s.replace(c, "", 1)
+            t = t.replace(c, "", 1)
+
         return True
-        
