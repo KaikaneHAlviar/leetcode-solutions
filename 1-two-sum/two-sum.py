@@ -4,14 +4,13 @@ class Solution:
         numbers = {}
 
         for i, x in enumerate(nums):
+            difference = target - nums[i]
+            check = numbers.get(difference, -1)
+
+            if difference in numbers and i != check:
+                return [i, check]
+
             numbers[x] = i
-
-        for i in range(len(nums)):
-
-            check = target - nums[i]
-
-            if check in numbers and i != numbers.get(check):
-                return [i, numbers.get(check)]
             
 
         
