@@ -8,6 +8,10 @@ class Solution:
                 if nums[i] + nums[j] == target:
                     result.append(i)
                     result.append(j)
+                    break
         
         return result
+
+    
+
         
