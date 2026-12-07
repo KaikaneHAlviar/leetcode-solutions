@@ -4,11 +4,10 @@ class Solution:
         numbers = {}
 
         for i, x in enumerate(nums):
-            difference = target - nums[i]
-            check = numbers.get(difference, -1)
+            difference = target - x
 
-            if difference in numbers and i != check:
-                return [i, check]
+            if difference in numbers:
+                return [i, numbers.get(difference)]
 
             numbers[x] = i
             
