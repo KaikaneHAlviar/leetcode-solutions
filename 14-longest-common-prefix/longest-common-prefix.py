@@ -1,20 +1,14 @@
 class Solution:
     def longestCommonPrefix(self, strs: list[str]) -> str:
-        result = True
-        prefix = ''
-        shortest = min(strs, key=len)
-        # take the first char of 1st word
-        # check all(strs.startswith(prefix))
-        # take next char 
-        for x in range(0, len(shortest)):
-            prefix += shortest[x]
-            print(prefix)
-            result = all(word.startswith(prefix) for word in strs)
-            if result is False:
-                prefix = prefix[:-1]
+        result = ''
+
+        for i, c in enumerate(min(strs, key=len)):
+            # if all strings have same char at nth index, append to result. If not, return result
+            if all(word[i] == c for word in strs):
+                result += c
+            else:
                 break
-
-
-
-        print(prefix)
-        return prefix
+        
+        return result
+            
+        
