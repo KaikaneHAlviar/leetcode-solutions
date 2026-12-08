@@ -15,7 +15,3 @@ class Solution:
             freq.setdefault(val, []).append(word)
             
         return list(freq.values())
-
-
-
-        
