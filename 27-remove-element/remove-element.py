@@ -1,13 +1,15 @@
 class Solution:
     def removeElement(self, nums: list[int], val: int) -> int:
         k = 0
+        i = 0
 
-        for i in range(len(nums)):
-            if val in nums:
-                nums.remove(val)
-                nums.append('_')
+        while i < len(nums):
+            if nums[i] == val:
+                del nums[i]
+                i -= 1
             else:
                 k += 1
-
+            i += 1
+            
         return k
         
