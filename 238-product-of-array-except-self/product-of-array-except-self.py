@@ -13,7 +13,6 @@ class Solution:
         for i in reversed(range(1, len(nums))):
             if i == len(nums) - 1:
                 suffix[i - 1] = nums[i]
-                print(suffix)
             else:
                 suffix[i- 1] = suffix[i] * nums[i]
 
