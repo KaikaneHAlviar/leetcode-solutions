@@ -11,9 +11,6 @@ class NumMatrix:
                 + prefix[row][col + 1] 
                 + prefix[row + 1][col] 
                 - prefix[row][col])
-
-        for row in prefix:
-            print(" ".join(map(str, row)))
             
         self.prefix = prefix
 
