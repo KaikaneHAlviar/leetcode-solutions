@@ -11,9 +11,6 @@ class Solution:
         for i in reversed(range(n - 1)):
             suffix[i] = suffix[i + 1] * nums[i + 1]
         
-        print(prefix)
-        print(suffix)
-        
         for i in range(n):
             result.append(prefix[i] * suffix[i])
         
