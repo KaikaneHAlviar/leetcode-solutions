@@ -1,21 +1,33 @@
 class NumMatrix:
-    def __init__(self, matrix):
-        if not matrix or not matrix[0]:
-            self.prefixSum = [[]]
-            return
 
-        m, n = len(matrix), len(matrix[0])
-        self.prefixSum = [[0] * (n + 1) for _ in range(m + 1)]
+    def __init__(self, matrix: list[list[int]]):
+        
+        rows, cols = len(matrix), len(matrix[0])
+        prefix = [[0] * (cols + 1) for _ in range(rows + 1)]
 
-        for i in range(m):
-            for j in range(n):
-                self.prefixSum[i+1][j+1] = (self.prefixSum[i][j+1] 
-                                           + self.prefixSum[i+1][j] 
-                                           - self.prefixSum[i][j] 
-                                           + matrix[i][j])
+        for row in range(rows):
+            for col in range(cols):
+                prefix[row + 1][col + 1] = (matrix[row][col] 
+                + prefix[row][col + 1] 
+                + prefix[row + 1][col] 
+                - prefix[row][col])
 
-    def sumRegion(self, row1, col1, row2, col2):
-        return (self.prefixSum[row2+1][col2+1] 
-                - self.prefixSum[row2+1][col1] 
-                - self.prefixSum[row1][col2+1] 
-                + self.prefixSum[row1][col1])
+        for row in prefix:
+            print(" ".join(map(str, row)))
+            
+        self.prefix = prefix
+
+    def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:
+        return (self.prefix[row2 + 1][col2 + 1] 
+        - self.prefix[row1][col2 + 1]
+        - self.prefix[row2 + 1][col1]
+        + self.prefix[row1][col1])
+        
+    
+        
+
+
+
+# Your NumMatrix object will be instantiated and called as such:
+# obj = NumMatrix(matrix)
+# param_1 = obj.sumRegion(row1,col1,row2,col2)
