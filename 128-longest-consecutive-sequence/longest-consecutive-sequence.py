@@ -15,7 +15,11 @@ class Solution:
 
         for x in seen:
             if x - 1 not in seen:
-                count = self.recursiveCheck(x, 1, seen)
+                count = 1
+
+                while x + count in seen:
+                    count += 1
+
 
                 if count > result:
                     result = count
