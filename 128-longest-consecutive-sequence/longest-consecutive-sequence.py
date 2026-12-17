@@ -10,14 +10,9 @@ class Solution:
         result = 0
         seen = set(nums)
 
-        print(seen)
-
         for x in seen:
             if x - 1 not in seen:
                 count = self.recursiveCheck(x, 1, seen)
-
-                print(type(count))
-                print(count)
 
                 if count > result:
                     result = count
