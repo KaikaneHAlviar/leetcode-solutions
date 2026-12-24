@@ -15,7 +15,6 @@ class Solution:
                 return False
             l += 1
             r -= 1
-            print(l, r)
             
         return True
         
