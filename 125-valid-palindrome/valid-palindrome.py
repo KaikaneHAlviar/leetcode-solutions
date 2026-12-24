@@ -1,12 +1,6 @@
 class Solution:
-    def isPalindrome(self, s: str) -> bool:
-        clean_text = ''
-
-        for c in s:
-            if c.isalpha() or c.isnumeric():
-                clean_text = clean_text + c
-        clean_text = clean_text.lower()
-        
+    def isPalindrome(self, s: str) -> bool:    
+        clean_text = ''.join(c for c in s if c.isalnum()).lower()
         l = 0
         r = len(clean_text) - 1
 
