@@ -19,9 +19,7 @@ class Solution:
 
         while l < r:
             if s[l] != s[r]:
-                if not self.checkPalindrome(s[:l] + s[l + 1:]) and not self.checkPalindrome(s[:r] + s[r + 1:]):
-                    return False
-                return True
+                return (self.checkPalindrome(s[:l] + s[l + 1:]) or self.checkPalindrome(s[:r] + s[r + 1:]))
             l += 1
             r -= 1
 
